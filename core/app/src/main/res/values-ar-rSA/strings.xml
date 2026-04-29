@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="ai_chat_title">مُنشئ التطبيقات بالذكاء الاصطناعي</string>
+  <string name="ai_welcome_title">ابنِ أي تطبيق أندرويد بمجرد المحادثة</string>
+  <string name="ai_welcome_subtitle">صِف التطبيق الذي تريده وسأقوم بالتخطيط له وكتابة الأكواد وبناء ملف الـ APK وعرض زرّ التثبيت — كل ذلك على هاتفك.</string>
+  <string name="ai_chip_notes">تطبيق ملاحظات بسيط</string>
+  <string name="ai_chip_todo">قائمة مهام مع تذكيرات</string>
+  <string name="ai_chip_weather">لوحة طقس</string>
+  <string name="ai_input_hint">صف التطبيق الذي تريده…</string>
+  <string name="ai_send">إرسال</string>
+  <string name="ai_new_chat">محادثة جديدة</string>
+  <string name="ai_open_ide">فتح المحرّر</string>
+  <string name="ai_settings">الإعدادات</string>
+  <string name="ai_install">تثبيت</string>
+  <string name="ai_apk_ready">ملف APK جاهز</string>
+  <string name="ai_apk_not_found">ملف الـ APK لم يعد موجوداً.</string>
+  <string name="ai_suggestion_notes">ابنِ تطبيق ملاحظات يدعم النصوص والبحث والوضع الداكن.</string>
+  <string name="ai_suggestion_todo">ابنِ قائمة مهام مع تصنيفات ومواعيد تذكيرات.</string>
+  <string name="ai_suggestion_weather">ابنِ تطبيق طقس يعرض درجة الحرارة الحالية وتوقعات الأسبوع.</string>
+  <string name="ai_api_key_title">أضف مفتاح OpenRouter API</string>
+  <string name="ai_api_key_message">احصل على مفتاح مجاني من openrouter.ai/keys. سيُخزَّن على هذا الجهاز فقط.</string>
+  <string name="ai_api_key_hint">sk-or-…</string>
+</resources>

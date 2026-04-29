@@ -18,4 +18,26 @@
 <resources>
   <!--  Required by F-Droid-->
   <string name="app_name" translatable="false">AndroidIDE</string>
+
+  <!-- AI chat -->
+  <string name="ai_chat_title">AI Builder</string>
+  <string name="ai_welcome_title">Build any Android app, just by chatting</string>
+  <string name="ai_welcome_subtitle">Describe the app you want and I will plan it, write the code, build the APK and surface an Install button — all on your phone.</string>
+  <string name="ai_chip_notes">A simple notes app</string>
+  <string name="ai_chip_todo">A to-do list with reminders</string>
+  <string name="ai_chip_weather">A weather dashboard</string>
+  <string name="ai_input_hint">Describe the app you want…</string>
+  <string name="ai_send">Send</string>
+  <string name="ai_new_chat">New chat</string>
+  <string name="ai_open_ide">Open IDE</string>
+  <string name="ai_settings">Settings</string>
+  <string name="ai_install">Install</string>
+  <string name="ai_apk_ready">APK ready</string>
+  <string name="ai_apk_not_found">APK file no longer exists.</string>
+  <string name="ai_suggestion_notes">Build a notes app with text, search and a dark theme.</string>
+  <string name="ai_suggestion_todo">Build a todo list with categories, due dates and reminders.</string>
+  <string name="ai_suggestion_weather">Build a weather app that shows the current temperature and a 7-day forecast.</string>
+  <string name="ai_api_key_title">Add your OpenRouter API key</string>
+  <string name="ai_api_key_message">Get a free key from openrouter.ai/keys. It is stored on this device only.</string>
+  <string name="ai_api_key_hint">sk-or-…</string>
 </resources>

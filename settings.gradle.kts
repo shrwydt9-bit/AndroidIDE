@@ -124,6 +124,7 @@ include(
   ":annotation:processors",
   ":annotation:processors-ksp",
   ":core:actions",
+  ":core:ai",
   ":core:app",
   ":core:common",
   ":core:indexing-api",

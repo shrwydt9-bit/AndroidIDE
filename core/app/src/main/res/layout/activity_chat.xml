@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent"
+  android:layout_height="match_parent">
+
+  <com.google.android.material.appbar.AppBarLayout
+    android:id="@+id/appbar"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:fitsSystemWindows="true">
+
+    <com.google.android.material.appbar.MaterialToolbar
+      android:id="@+id/toolbar"
+      android:layout_width="match_parent"
+      android:layout_height="?attr/actionBarSize"
+      app:title="@string/ai_chat_title"
+      app:navigationIcon="@drawable/ic_chat" />
+  </com.google.android.material.appbar.AppBarLayout>
+
+  <LinearLayout
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+    <FrameLayout
+      android:id="@+id/contentContainer"
+      android:layout_width="match_parent"
+      android:layout_height="0dp"
+      android:layout_weight="1">
+
+      <LinearLayout
+        android:id="@+id/welcomeContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal|center_vertical"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+          android:layout_width="64dp"
+          android:layout_height="64dp"
+          android:contentDescription="@string/ai_chat_title"
+          android:src="@drawable/ic_chat"
+          app:tint="?attr/colorPrimary" />
+
+        <TextView
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="16dp"
+          android:gravity="center"
+          android:text="@string/ai_welcome_title"
+          android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+        <TextView
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="8dp"
+          android:gravity="center"
+          android:text="@string/ai_welcome_subtitle"
+          android:textAppearance="?attr/textAppearanceBodyMedium" />
+
+        <com.google.android.material.chip.ChipGroup
+          android:id="@+id/suggestionGroup"
+          android:layout_width="wrap_content"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="24dp"
+          app:chipSpacingHorizontal="8dp">
+
+          <com.google.android.material.chip.Chip
+            android:id="@+id/suggestionNotes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ai_chip_notes"
+            style="@style/Widget.Material3.Chip.Suggestion" />
+
+          <com.google.android.material.chip.Chip
+            android:id="@+id/suggestionTodo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ai_chip_todo"
+            style="@style/Widget.Material3.Chip.Suggestion" />
+
+          <com.google.android.material.chip.Chip
+            android:id="@+id/suggestionWeather"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/ai_chip_weather"
+            style="@style/Widget.Material3.Chip.Suggestion" />
+        </com.google.android.material.chip.ChipGroup>
+      </LinearLayout>
+
+      <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerChat"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="8dp" />
+    </FrameLayout>
+
+    <LinearLayout
+      android:id="@+id/installApkBar"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:background="?attr/colorPrimaryContainer"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:padding="12dp"
+      android:visibility="gone">
+
+      <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:contentDescription="@string/ai_apk_ready"
+        android:src="@drawable/ic_android"
+        app:tint="?attr/colorOnPrimaryContainer" />
+
+      <TextView
+        android:id="@+id/tvApkPath"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:textAppearance="?attr/textAppearanceBodyMedium"
+        android:textColor="?attr/colorOnPrimaryContainer" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnInstallApk"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/ai_install" />
+    </LinearLayout>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+      android:id="@+id/progressIndicator"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:indeterminate="true"
+      android:visibility="gone" />
+
+    <TextView
+      android:id="@+id/tvProgress"
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:ellipsize="end"
+      android:fontFamily="monospace"
+      android:maxLines="1"
+      android:paddingHorizontal="12dp"
+      android:paddingVertical="4dp"
+      android:textAppearance="?attr/textAppearanceBodySmall"
+      android:visibility="gone" />
+
+    <LinearLayout
+      android:layout_width="match_parent"
+      android:layout_height="wrap_content"
+      android:gravity="center_vertical"
+      android:orientation="horizontal"
+      android:padding="8dp">
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnNewChat"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/ai_new_chat"
+        app:icon="@drawable/ic_add" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnIde"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/ai_open_ide"
+        app:icon="@drawable/ic_code" />
+
+      <com.google.android.material.textfield.TextInputLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:hint="@string/ai_input_hint"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense">
+
+        <com.google.android.material.textfield.TextInputEditText
+          android:id="@+id/editPrompt"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:imeOptions="actionSend"
+          android:inputType="textMultiLine|textCapSentences"
+          android:maxLines="4"
+          android:textAppearance="?attr/textAppearanceBodyLarge" />
+      </com.google.android.material.textfield.TextInputLayout>
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSend"
+        style="?attr/materialIconButtonFilledStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="4dp"
+        android:contentDescription="@string/ai_send"
+        android:enabled="false"
+        app:icon="@drawable/ic_send" />
+
+      <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSettings"
+        style="?attr/materialIconButtonStyle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="@string/ai_settings"
+        app:icon="@drawable/ic_settings" />
+    </LinearLayout>
+  </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
