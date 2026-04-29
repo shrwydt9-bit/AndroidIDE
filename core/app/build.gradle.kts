@@ -140,6 +140,7 @@ dependencies {
 
   // Local projects here
   implementation(projects.core.actions)
+  implementation(projects.core.ai)
   implementation(projects.core.common)
   implementation(projects.core.indexingApi)
   implementation(projects.core.indexingCore)

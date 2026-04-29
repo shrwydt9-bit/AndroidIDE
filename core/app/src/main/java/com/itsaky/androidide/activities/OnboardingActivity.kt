@@ -184,7 +184,12 @@ class OnboardingActivity : AppIntro2() {
 
   private fun tryNavigateToMainIfSetupIsCompleted(): Boolean {
     if (isSetupCompleted()) {
-      startActivity(Intent(this, MainActivity::class.java))
+      val target = if (com.itsaky.androidide.ai.config.AIConfig.launchChatFirst(this)) {
+        com.itsaky.androidide.activities.chat.ChatActivity::class.java
+      } else {
+        MainActivity::class.java
+      }
+      startActivity(Intent(this, target))
       finish()
       return true
     }
